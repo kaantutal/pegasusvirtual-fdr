@@ -1,0 +1,12 @@
+PegasusFDR 0.2.14 BETA — YAYIN ONCESI SIMULATOR TESTI
+
+Her model / simulator kurulumu icin ayri kayit:
+ToLiss A320neo, A320ceo, A321neo; Zibo 737-800; LevelUp 737-800; FSLabs A321neo; PMDG 737-800.
+1. GitHub Actions test ve Windows derlemesi yesil olmalidir.
+2. Dogru rezervasyon, dogru ICAO tipi ve taninan eklenti ile Start/End arayuzunu kontrol et. Manuel onaylarin otomatik olcum olmadigini dogrula.
+3. Diagnostics tabinda ham ve degerlendirilen kanallarin ayri oldugunu dogrula. Bilinmeyen kanallar ceza olusturmamali.
+4. Normal bir sanal ucus kaydini incele: zaman, konum, puan, ceza listesi ve kapsama. Sitedeki PIREP ile karsilastir.
+5. CI testlerinde eksik veri, duraklama, ornek boslugu, hizli tekrar, sim rate ve slew olaylarini kontrol et.
+6. Her eklentide kayit sonunda Diagnostics / Copy diagnostics ciktisini ve yerel JSONL kaydini sakla. Kisi bilgilerini paylasmadan once temizle.
+
+Otomatik eklentiye ozel kanallar icin dogrulanmis SDK/dataref eslemesi ve canli test gerekir. Su an tum 21 kuralin her eklentide olculebildigi iddia edilmez.

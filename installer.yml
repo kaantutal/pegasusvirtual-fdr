@@ -1,0 +1,43 @@
+name: PegasusFDR Installer
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  installer:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Test and publish
+        shell: pwsh
+        run: |
+          dotnet run --project Tests/AircraftApproval.Tests.csproj -c Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet publish Client/PegasusFDR.csproj -c Release -r win-x64 --self-contained true -o publish
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path 'publish/PegasusFDR.exe')) { throw 'PegasusFDR executable missing' }
+      - name: Create Windows installer
+        shell: pwsh
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $iscc)) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          if (!(Test-Path $iscc)) { throw 'Inno Setup compiler not found' }
+          & $iscc 'installer.iss'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path 'installer-output/PegasusFDR-0.2.14-Setup.exe')) { throw 'Installer missing' }
+      - name: Generate release manifest
+        shell: pwsh
+        run: dotnet run --project ReleaseManifest/ReleaseManifest.csproj -c Release -- .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PegasusFDR-0.2.14-Installer
+          path: |
+            installer-output/PegasusFDR-0.2.14-Setup.exe
+            installer-output/version.json
+          if-no-files-found: error

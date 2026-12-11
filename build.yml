@@ -1,0 +1,16 @@
+name: PegasusFDR Build
+on: [workflow_dispatch, push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet run --project Tests/AircraftApproval.Tests.csproj -c Release
+      - run: dotnet publish Client/PegasusFDR.csproj -c Release -r win-x64 --self-contained true -o publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PegasusFDR-Windows-x64
+          path: publish/

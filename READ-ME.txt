@@ -1,0 +1,1 @@
+Reference only: ACARS server code from the latest fleet-restricted website update. Do not overwrite the live site. Existing site V2.9.8 with fleet restrictions and manifest integration needs no PHP or SQL update for this client.
